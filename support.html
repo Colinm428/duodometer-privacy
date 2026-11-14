@@ -25,7 +25,7 @@
 <p>The iPhone Duo has two battery cells (2,962 mAh in the inner half, 1,921 mAh in the outer half), but iOS manages them as one battery and gives apps only the combined percentage. There is no way for any app to read the individual cells, so Duodometer estimates each cell's charge by applying the combined level to each cell's rated capacity. For measured per-cell health, see Settings → Battery Health on your device.</p>
 
 <p class="q">Why is the level history chart empty?</p>
-<p>Duodometer records battery readings only while the app is running. On a fresh install the chart starts empty and fills in as readings are taken. Leave the app open for a while and check back.</p>
+<p>Duodometer records battery readings while the app is running and, since v1.1, during background refreshes that iOS schedules on its own (typically a few times a day, more often while charging). On a fresh install the chart starts empty and fills in as readings are taken. Background sampling needs Background App Refresh enabled for Duodometer (Settings → General → Background App Refresh) and pauses in Low Power Mode.</p>
 
 <p class="q">The gauge says "Battery level unavailable."</p>
 <p>That appears in the iOS Simulator, which has no battery for iOS to report. On a physical iPhone Duo, the level populates normally.</p>
