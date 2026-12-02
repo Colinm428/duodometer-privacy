@@ -13,7 +13,7 @@
 <body>
 <h1>Duodometer — Support</h1>
 
-<p>Duodometer is a battery-stats app for the iPhone Duo's dual-battery system, developed by Colin Morgan (Techout).</p>
+<p>Duodometer is a battery-stats app for the iPhone Duo's dual-battery system, developed by Colin Morgan (Techout). Version 2.0 organizes the app into three tabs: Battery, Hinge, and About.</p>
 
 <h2>Contact</h2>
 <p>Questions, bug reports, or feature requests: <a href="mailto:Colin@techoutofficial.com">Colin@techoutofficial.com</a></p>
@@ -21,17 +21,29 @@
 
 <h2>Common questions</h2>
 
+<p class="q">How do I see my charge cycle count and maximum capacity?</p>
+<p>On the Battery tab, use the "Battery Health" card's Import button. iOS doesn't give apps a live cycle count, but your iPhone writes the real values into its daily Analytics log. Go to Settings → Privacy & Security → Analytics &amp; Improvements → Analytics Data, open the newest file whose name starts with "Analytics-", tap Share → Save to Files, then import that file in Duodometer. The app reads the cycle count, maximum capacity, and current/original capacity in mAh from it, entirely on your device. To refresh the numbers later, import a newer log the same way.</p>
+
+<p class="q">There's no Analytics file on my phone. Why?</p>
+<p>Analytics files are only created if Share iPhone Analytics is on (Settings → Privacy &amp; Security → Analytics &amp; Improvements). If it was off, turn it on and a file will appear within about a day.</p>
+
+<p class="q">Why doesn't the cycle count update on its own?</p>
+<p>Apple provides no API for cycle count or battery health — apps can only read the charge level and charging state. (The private system interfaces that hold the values are off-limits to App Store apps.) Reading them from the Analytics log you supply is the supported way to get the real numbers into the app.</p>
+
+<p class="q">How does the hinge fold test work?</p>
+<p>The Hinge tab shows the hinge's live status (Closed, Partially Open, Fully Open) and angle, and counts opens, closes, and full fold cycles while the test is on screen. iOS reports hinge movement only while Duodometer is open — there is no background mode for the hinge — so the test counts live, only while you're looking at it, and the counts aren't saved between sessions.</p>
+
 <p class="q">Why are the per-cell numbers labeled "estimated"?</p>
 <p>The iPhone Duo has two battery cells (2,962 mAh in the inner half, 1,921 mAh in the outer half), but iOS manages them as one battery and gives apps only the combined percentage. There is no way for any app to read the individual cells, so Duodometer estimates each cell's charge by applying the combined level to each cell's rated capacity. For measured per-cell health, see Settings → Battery Health on your device.</p>
 
 <p class="q">Why is the level history chart empty?</p>
-<p>Duodometer records battery readings while the app is running and, since v1.1, during background refreshes that iOS schedules on its own (typically a few times a day, more often while charging). On a fresh install the chart starts empty and fills in as readings are taken. Background sampling needs Background App Refresh enabled for Duodometer (Settings → General → Background App Refresh) and pauses in Low Power Mode.</p>
+<p>Duodometer records battery readings while the app is running and during background refreshes that iOS schedules on its own (typically a few times a day, more often while charging). On a fresh install the chart starts empty and fills in as readings are taken. Background sampling needs Background App Refresh enabled for Duodometer (Settings → General → Background App Refresh) and pauses in Low Power Mode.</p>
 
 <p class="q">The gauge says "Battery level unavailable."</p>
 <p>That appears in the iOS Simulator, which has no battery for iOS to report. On a physical iPhone Duo, the level populates normally.</p>
 
 <p class="q">Does Duodometer collect my data?</p>
-<p>No. Duodometer collects nothing — no accounts, no analytics, no ads, no tracking, no network connections. Battery readings are stored only on your device and are deleted when you delete the app. See the <a href="index.html">privacy policy</a> for details.</p>
+<p>No. Duodometer collects nothing — no accounts, no analytics, no ads, no tracking, no network connections. Battery readings — and the health values from any Analytics log you import — are stored only on your device and are deleted when you delete the app. See the <a href="index.html">privacy policy</a> for details.</p>
 
 <p class="q">Which devices are supported?</p>
 <p>iPhone Duo running iOS 27 or later.</p>
