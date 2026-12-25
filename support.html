@@ -13,7 +13,7 @@
 <body>
 <h1>Duodometer — Support</h1>
 
-<p>Duodometer is a battery-stats app for the iPhone Duo's dual-battery system, developed by Colin Morgan (Techout). Version 2.0 organizes the app into three tabs: Battery, Hinge, and About.</p>
+<p>Duodometer is a battery-stats app for the iPhone Duo's dual-battery system, developed by Colin Morgan (Techout). The app is organized into three tabs: Battery, Hinge, and About. Version 2.1 adds charge alerts, an estimated time to full / time remaining, a Siri and Shortcuts battery check, and a Control Center control that opens the app.</p>
 
 <h2>Contact</h2>
 <p>Questions, bug reports, or feature requests: <a href="mailto:Colin@techoutofficial.com">Colin@techoutofficial.com</a></p>
@@ -30,6 +30,18 @@
 <p class="q">Why doesn't the cycle count update on its own?</p>
 <p>Apple provides no API for cycle count or battery health — apps can only read the charge level and charging state. (The private system interfaces that hold the values are off-limits to App Store apps.) Reading them from the Analytics log you supply is the supported way to get the real numbers into the app.</p>
 
+<p class="q">How do charge alerts work? (Version 2.1)</p>
+<p>On the Battery tab, the Charge Alerts card has three optional toggles: notify at 80% while charging, notify when fully charged, and notify at 20% on battery. Turning one on asks iOS for notification permission. Alerts are generated on your device — nothing is sent anywhere. One honest limit: iOS gives apps no "battery reached X%" background trigger, so Duodometer checks whenever it samples (every minute while open, and on background refreshes iOS schedules). An alert can therefore arrive a little after the actual crossing, especially if the app hasn't been opened in a while. Each alert fires once per charge or discharge cycle. If alerts never arrive, check Settings → Notifications → Duodometer, and make sure Background App Refresh is enabled for Duodometer.</p>
+
+<p class="q">What is the estimated time to full / time remaining?</p>
+<p>Version 2.1 estimates it from your recent drain or charge rate over the last hour of samples. It needs a few minutes of samples in the current plug state before it appears, and it will move around as your usage changes — it's an estimate from recent behavior, not a promise.</p>
+
+<p class="q">How do I ask Siri about my battery? (Version 2.1)</p>
+<p>Say "What's my Duodometer battery" or "Duodometer battery status." Siri reports the combined charge, whether it's charging, and the estimated split between the two cells. The same action is available in the Shortcuts app as "Duo Battery Status." It reads the live level on your device; no data leaves the phone.</p>
+
+<p class="q">What does the Control Center control do? (Version 2.1)</p>
+<p>Duodometer adds a control you can place in Control Center (long-press Control Center → Add a Control → Duodometer). Tapping it opens the app. iOS doesn't let a control read the live battery level, so the control is a launcher — the numbers are in the app.</p>
+
 <p class="q">How does the hinge fold test work?</p>
 <p>The Hinge tab shows the hinge's live status (Closed, Partially Open, Fully Open) and angle, and counts opens, closes, and full fold cycles while the test is on screen. iOS reports hinge movement only while Duodometer is open — there is no background mode for the hinge — so the test counts live, only while you're looking at it, and the counts aren't saved between sessions.</p>
 
@@ -43,7 +55,7 @@
 <p>That appears in the iOS Simulator, which has no battery for iOS to report. On a physical iPhone Duo, the level populates normally.</p>
 
 <p class="q">Does Duodometer collect my data?</p>
-<p>No. Duodometer collects nothing — no accounts, no analytics, no ads, no tracking, no network connections. Battery readings — and the health values from any Analytics log you import — are stored only on your device and are deleted when you delete the app. See the <a href="index.html">privacy policy</a> for details.</p>
+<p>No. Duodometer collects nothing — no accounts, no analytics, no ads, no tracking, no network connections. Battery readings — and the health values from any Analytics log you import — are stored only on your device and are deleted when you delete the app. Charge alerts are local notifications generated on your device; there is no push service and nothing is transmitted. See the <a href="index.html">privacy policy</a> for details.</p>
 
 <p class="q">Which devices are supported?</p>
 <p>iPhone Duo running iOS 27 or later.</p>
